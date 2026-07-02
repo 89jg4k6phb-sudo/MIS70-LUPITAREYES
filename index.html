@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mis 70 años - Lupita Reyes</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:wght@400;600&display=swap');
+
+/* --- ESTILOS DE FONDO --- */
+body {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  background: linear-gradient(135deg, #ffeef3, #fcd7e5, #ffeef3);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* --- CAPA DE FLORES FLOTANTES DISPERSAS --- */
+.flower-container {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.floating-flower {
+  position: absolute;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  opacity: 0.6;
+}
+
+/* 1. Estilo Boceto Magenta (Imagen 4cf5ee5de01fb15bda54e9b27dace5b3.jpg) */
+.type-boceto {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g stroke='%238b0e45' stroke-width='1.5' fill='none'><path d='M100,100 Q150,40 180,80 T120,150'/><path d='M100,100 Q30,120 20,70 T80,30'/></g><g stroke='%238b0e45' stroke-width='2' fill='%23fcaec6'><path d='M100,100 C100,50 130,20 100,0 C70,20 100,50 100,100 Z'/><path d='M100,100 C140,70 180,80 190,50 C160,30 130,50 100,100 Z'/><path d='M100,100 C130,130 150,170 155,190 C125,180 110,130 100,100 Z'/><path d='M100,100 C65,130 45,170 40,190 C75,180 85,130 100,100 Z'/><path d='M100,100 C60,70 20,80 10,50 C40,30 70,50 100,100 Z'/></g><circle cx='100' cy='100' r='5' fill='%236f0c38'/></svg>");
+}
+
+/* 2. Estilo Lirio Atigrado (Imagen Captura de pantalla 2026-07-01 a la(s) 11.31.00 p.m..jpg - Izquierda) */
+.type-lily {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='%23fcaec6' stroke='%23b01257' stroke-width='1.5'><path d='M100,100 C60,50 30,40 10,65 C5,85 35,105 100,100 Z'/><path d='M100,100 C120,45 150,35 175,55 C190,75 155,105 100,100 Z'/><path d='M100,100 C135,135 165,165 145,185 C125,200 95,150 100,100 Z'/><path d='M100,100 C65,135 35,165 55,185 C75,200 105,150 100,100 Z'/><path d='M100,100 C105,35 95,5 115,5 C135,35 115,75 100,100 Z'/></g><path d='M100,100 Q80,60 60,50 M100,100 Q110,50 125,40 M100,100 Q120,80 145,80' stroke='%236f0c38' stroke-width='1.5' fill='none'/><circle cx='80' cy='75' r='2' fill='%23500224'/><circle cx='95' cy='65' r='2' fill='%23500224'/><circle cx='115' cy='70' r='2' fill='%23500224'/><circle cx='105' cy='80' r='2' fill='%23500224'/><path d='M100,100 Q70,135 45,145' stroke='%234a6341' stroke-width='2' fill='none'/></svg>");
+}
+
+/* 3. Estilo Flor de Acuarela Silvestre (Imagen Captura de pantalla 2026-07-01 a la(s) 11.31.00 p.m..jpg - Derecha) */
+.type-wild {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><path d='M65,65 Q35,25 15,45 T55,85 Z' fill='%236b8e5c'/><path d='M125,55 Q155,15 175,35 T135,75 Z' fill='%237da076'/><g stroke='%23b01257' stroke-width='1' fill='%23e85d8d'><circle cx='100' cy='70' r='24'/><circle cx='126' cy='96' r='24'/><circle cx='100' cy='124' r='24'/><circle cx='74' cy='96' r='24'/></g><circle cx='100' cy='96' r='10' fill='%23caa24a'/><circle cx='145' cy='60' r='7' fill='%23fcaec6'/><circle cx='160' cy='70' r='5' fill='%23fcaec6'/></svg>");
+}
+
+/* Animación acelerada para mayor dinamismo */
+@keyframes floatDynamic {
+  0% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  50% { transform: translateY(-35px) translateX(20px) rotate(12deg); }
+  100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+}
+
+/* --- PANTALLA DE INICIO (SOBRE) --- */
+.screen {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+  z-index: 10;
+}
+
+.envelope {
+  width: 380px;
+  height: 240px;
+  background: linear-gradient(135deg, #ffffff, #ffe3ee, #f7c6d8);
+  border: 2px solid #caa24a;
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 55px;
+  cursor: pointer;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+  transition: 0.4s;
+  position: relative;
+  z-index: 11;
+}
+.envelope:hover { transform: scale(1.05); }
+
+/* --- INVITACIÓN (TARJETA BLANCA) --- */
+.invitation {
+  display: none;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.card {
+  background: #ffffff;
+  max-width: 750px;
+  margin: auto;
+  padding: 80px 50px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(139, 14, 69, 0.12);
+  border: 1px solid #f5d2e0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* DETALLES FIJOS EN LAS ESQUINAS BLANCAS */
+.card-flower {
+  position: absolute;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.95;
+}
+.ct1 { top: 15px; left: 15px; width: 110px; height: 110px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M0,0 Q40,10 60,50 Q30,60 0,0' fill='%23fcaec6' stroke='%23b01257'/><circle cx='30' cy='30' r='12' fill='%23e85d8d'/><circle cx='30' cy='30' r='3' fill='%23caa24a'/><path d='M10,40 Q40,50 30,80' stroke='%237da076' stroke-width='2' fill='none'/></svg>"); }
+.ct2 { top: 15px; right: 15px; width: 110px; height: 110px; transform: scaleX(-1); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M0,0 Q40,10 60,50 Q30,60 0,0' fill='%23fcaec6' stroke='%23b01257'/><circle cx='30' cy='30' r='12' fill='%23e85d8d'/><circle cx='30' cy='30' r='3' fill='%23caa24a'/></svg>"); }
+.ct3 { bottom: 15px; left: 15px; width: 120px; height: 120px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='40' cy='60' r='15' fill='%23e85d8d' stroke='%23b01257'/><circle cx='40' cy='60' r='4' fill='%23caa24a'/><path d='M10,20 Q40,40 20,80' stroke='%236b8e5c' stroke-width='2' fill='none'/></svg>"); }
+.ct4 { bottom: 15px; right: 15px; width: 120px; height: 120px; transform: scaleX(-1); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='40' cy='60' r='15' fill='%23e85d8d' stroke='%23b01257'/><circle cx='40' cy='60' r='4' fill='%23caa24a'/></svg>"); }
+
+/* TEXTOS Y BOTONES */
+h1 {
+  font-family: "Cinzel", serif;
+  font-size: 42px;
+  color: #8b0e45;
+  margin-bottom: 15px;
+  position: relative; z-index: 5;
+}
+
+h2 {
+  font-family: "Cinzel", serif;
+  font-size: 22px;
+  color: #a31756;
+  margin-top: 35px;
+  position: relative; z-index: 5;
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.8;
+  color: #333;
+  position: relative; z-index: 5;
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #caa24a, transparent);
+  margin: 25px 0;
+  position: relative; z-index: 5;
+}
+
+.countdown {
+  font-size: 25px;
+  font-weight: 600;
+  color: #8b0e45;
+  position: relative; z-index: 5;
+}
+
+button {
+  padding: 13px 26px;
+  background: linear-gradient(135deg, #b01257, #8b0e45);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 8px 20px rgba(139, 14, 69, 0.2);
+  position: relative; z-index: 5;
+}
+button:hover {
+  background: linear-gradient(135deg, #8b0e45, #6f0c38);
+  transform: translateY(-2px);
+}
+</style>
+</head>
+
+<body>
+
+<!-- CONTENEDOR PARA LAS 50 FLORES ACELERADAS DE FONDO -->
+<div class="flower-container" id="dynamic-garden"></div>
+
+<!-- SOBRE INICIAL -->
+<div class="screen" id="screen">
+  <div class="envelope" onclick="openInvite()">✉️</div>
+  <p style="color:#7a2b45; font-weight: bold; margin-top: 20px;">Abrir invitación</p>
+</div>
+
+<!-- INVITACIÓN -->
+<div class="invitation" id="invitation">
+  <div class="card">
+    
+    <!-- DETALLES FIJOS EN LA TARJETA BLANCA -->
+    <div class="card-flower ct1"></div>
+    <div class="card-flower ct2"></div>
+    <div class="card-flower ct3"></div>
+    <div class="card-flower ct4"></div>
+
+    <h1>🌷 Mis 70´ Lupita Reyes</h1>
+    <p>
+      La vida está hecha de momentos…<br>
+      ✨ Y este es uno muy especial que quiero compartir con ustedes,<br>
+      con quienes forman parte de mi vida.
+    </p>
+
+    <hr>
+
+    <h2>💐 Celebración</h2>
+    <p>
+      La vida me ha regalado 70 años llenos de historias, risas, aprendizajes y momentos inolvidables.<br><br>
+      Lo más valioso ha sido compartirlos con personas que han dejado huella en mi corazón.<br><br>
+      🌷 Por eso quiero festejar esta etapa rodeada de quienes más quiero.<br><br>
+      Será una tardeada para reír, recordar y crear nuevos recuerdos juntos.<br><br>
+      ¡No faltes, te espero para festejar!
+    </p>
+    
+    <hr>
+    
+    <p>
+      <strong>📅 Fecha:</strong> 29 de agosto de 2026<br>
+      <strong>🕔 Hora:</strong> 17:00 a 21:00 hrs<br>
+      <strong>📍 Lugar:</strong> Finca Los Ojos de Santa Lucía <br>
+      🍷 Trae tu bebida y ganas de pasar un rato agradable.<br>
+    </p>
+
+    <hr>
+
+    <h2>⏳ Cuenta regresiva</h2>
+    <div class="countdown" id="countdown"></div>
+
+    <h2>📍 Ubicación</h2>
+    <a href="https://maps.app.goo.gl/gCJ4LrC84TZppKtz9" target="_blank">
+      <button>Ver ubicación</button>
+    </a>
+
+    <h2>✔ Confirmación</h2>
+    <a href="https://wa.me/526441377654?text=Confirmo%20mi%20asistencia%20a%20los%2070%20a%C3%B1os%20de%20Lupita%20Reyes" target="_blank">
+      <p style="margin-bottom: 25px;">📩 Confirmar presencia antes del 15 de julio de 2026.</p>
+      <button>Confirmar por WhatsApp</button>
+    </a>
+  </div>
+</div>
+
+<script>
+function buildGarden() {
+  const garden = document.getElementById("dynamic-garden");
+  const totalFlowers = 50; 
+  const styles = ["type-boceto", "type-lily", "type-wild"];
+
+  for (let i = 0; i < totalFlowers; i++) {
+    const flower = document.createElement("div");
+    
+    const currentStyle = styles[i % styles.length];
+    flower.className = `floating-flower ${currentStyle}`;
+    
+    // Tamaños variados aleatorios
+    const size = Math.floor(Math.random() * 65) + 45;
+    flower.style.width = `${size}px`;
+    flower.style.height = `${size}px`;
+    
+    // Dispersión uniforme
+    flower.style.top = `${Math.random() * 92}%`;
+    flower.style.left = `${Math.random() * 92}%`;
+    
+    // Duración reducida (entre 6s y 11s) para que se muevan visiblemente más rápido
+    const duration = Math.floor(Math.random() * 5) + 6; 
+    const delay = Math.floor(Math.random() * 5);
+    flower.style.animation = `floatDynamic ${duration}s infinite ease-in-out ${delay}s`;
+    
+    garden.appendChild(flower);
+  }
+}
+
+buildGarden();
+
+function openInvite(){
+  document.getElementById("screen").style.display="none";
+  document.getElementById("invitation").style.display="block";
+  window.scrollTo(0, 0);
+}
+
+const eventDate = new Date("2026-08-29T17:00:00").getTime();
+
+setInterval(()=>{
+  const now = new Date().getTime();
+  const distance = eventDate - now;
+
+  const d = Math.floor(distance/(1000*60*60*24));
+  const h = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  const m = Math.floor((distance%(1000*60*60))/(1000*60));
+  const s = Math.floor((distance%(1000*60))/1000);
+
+  document.getElementById("countdown").innerHTML =
+  `${d} días · ${h} horas · ${m} min · ${s} seg`;
+
+  if(distance < 0){
+    document.getElementById("countdown").innerHTML = "🎉 Hoy es el evento";
+  }
+},1000);
+</script>
+
+</body>
+</html>
